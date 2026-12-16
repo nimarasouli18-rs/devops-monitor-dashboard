@@ -1,0 +1,143 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #f8fafc;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p,
+.metric-card p,
+.welcome-card p,
+footer p {
+    color: #94a3b8;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #22c55e;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.welcome-card,
+.metric-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.welcome-card h2 {
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    margin-bottom: 12px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.metric-card {
+    text-align: center;
+}
+
+.metric-card h3 {
+    margin-bottom: 25px;
+}
+
+.gauge {
+    --value: 0%;
+    --gauge-color: #22c55e;
+
+    width: 160px;
+    height: 160px;
+    margin: auto auto 20px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--gauge-color) var(--value),
+        #334155 var(--value)
+    );
+    display: grid;
+    place-items: center;
+}
+
+.gauge-inner {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #1e293b;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .header,
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}

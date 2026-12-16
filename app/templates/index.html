@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Monitor Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>DevOps Monitor</h1>
+                <p>System Monitoring Dashboard</p>
+            </div>
+            <span class="status">
+                <span class="status-dot"></span>
+                System Online
+            </span>
+        </header>
+
+        <section class="welcome-card">
+            <h2>System Overview</h2>
+            <p>Live monitoring of your server resources.</p>
+            <p>Last Update: <strong id="datetime">Loading...</strong></p>
+        </section>
+
+        <section class="metrics">
+            <article class="metric-card">
+                <h3>CPU Usage</h3>
+                <div class="gauge" id="cpu-gauge">
+                    <div class="gauge-inner">
+                        <span id="cpu-value">0%</span>
+                    </div>
+                </div>
+                <p>Processor Utilization</p>
+            </article>
+
+            <article class="metric-card">
+                <h3>RAM Usage</h3>
+                <div class="gauge" id="ram-gauge">
+                    <div class="gauge-inner">
+                        <span id="ram-value">0%</span>
+                    </div>
+                </div>
+                <p id="ram-details">Memory Information</p>
+            </article>
+        </section>
+
+        <footer>
+            <p>Powered by Python, FastAPI and psutil</p>
+            <button id="refresh-button">Refresh Metrics</button>
+        </footer>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

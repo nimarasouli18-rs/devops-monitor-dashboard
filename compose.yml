@@ -1,19 +1,19 @@
 services:
   app:
-     build: .
-     image: devops-monitor:v1
-     container_name: devops-monitor
-     
-     ports:
-       - "8082:8000"
+    build: .
+    image: devops-monitor:v1
+    container_name: devops-monitor
 
-     restart: unless-stopped
-     healthcheck:
-        test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
-        interval: 30s
-        timeout: 10s
-        retries: 3
-        start_period: 10s
+    ports:
+      - "8082:8000"
 
+    environment:
+      BG_COLORS: "#101827,#14532d,#4c1d95,#7c2d12"
 
-
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

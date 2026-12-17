@@ -150,5 +150,127 @@ docker compose up -d
 - گیج‌ها مصرف کل CPU و RAM سیستم را نشان می‌دهند. مصرف خودِ پروسه‌ی Web App در بخش **Web App usage** نمایش داده می‌شود.
 - پورت `8082` روی هاست به پورت `8000` داخل کانتینر متصل است.
 - بعد از تغییر کد برنامه، Image را با `docker compose up -d --build` دوباره بسازید.
-
+=======================================================================================================================
 </div>
+# DevOps Monitor Dashboard
+
+English | [فارسی](README.fa.md)
+
+A small monitoring web app built with **Python (FastAPI)** and run with **Docker Compose**.
+It serves a "Hello World" page that shows the current date/time, CPU and RAM usage, and changes the page background color on every refresh.
+
+## Features
+
+- "Hello World" page served at `/`
+- Live **CPU** and **RAM** usage gauges (machine-wide), plus the usage of the web app process itself
+- Current **date and time** from the server, updated on every refresh
+- Page background color changes on every refresh (at least 3 colors)
+- **Colors are configurable at runtime** through an environment variable: no image rebuild and no source change
+- Auto-refresh every 5 seconds, plus a manual **Refresh Metrics** button
+- JSON API (`/api/metrics`), health endpoint (`/health`) and Swagger docs (`/docs`)
+- Container healthcheck and `restart: unless-stopped`
+- One-command startup with `scripts/run.sh`
+
+## Tech Stack
+
+| Layer     | Technology                       |
+|-----------|----------------------------------|
+| Backend   | Python 3.12, FastAPI, Uvicorn    |
+| Metrics   | psutil                           |
+| Frontend  | Jinja2 template, vanilla JS, CSS |
+| Packaging | Docker, Docker Compose           |
+
+## Project Structure
+
+```
+.
+├── app/
+│   ├── main.py            # FastAPI app, routes, metrics
+│   ├── templates/
+│   │   └── index.html     # Dashboard page
+│   └── static/
+│       ├── css/style.css
+│       └── js/app.js      # Fetches metrics, updates gauges and background
+├── scripts/
+│   └── run.sh             # One-command setup and start
+├── compose.yml
+├── Dockerfile
+├── requirements.txt
+├── README.md
+└── README.fa.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) with the Compose plugin
+
+### Run
+
+```bash
+git clone https://github.com/nimarasouli18-rs/devops-monitor-dashboard.git
+cd devops-monitor-dashboard
+./scripts/run.sh
+```
+
+Then open <http://localhost:8082>.
+
+Or run it manually:
+
+```bash
+docker compose up -d --build
+```
+
+Stop and remove the container:
+
+```bash
+docker compose down
+```
+
+## Changing the Background Colors
+
+Colors are read from the `BG_COLORS` environment variable (comma-separated hex values) defined in `compose.yml`:
+
+```yaml
+environment:
+  BG_COLORS: "#101827,#14532d,#4c1d95,#7c2d12"
+```
+
+To apply new colors, edit the value and recreate the container. **No image rebuild is needed:**
+
+```bash
+docker compose up -d
+```
+
+If `BG_COLORS` is not set, three default colors are used.
+
+## API Endpoints
+
+| Method | Path           | Description                                        |
+|--------|----------------|----------------------------------------------------|
+| GET    | `/`            | Dashboard page                                     |
+| GET    | `/api/metrics` | CPU/RAM usage, app usage, current time, colors     |
+| GET    | `/health`      | Health check: `{"status": "healthy"}`              |
+| GET    | `/docs`        | Swagger UI                                         |
+
+Example `/api/metrics` response:
+
+```json
+{
+  "cpu": 12.5,
+  "ram": 48.3,
+  "ram_total": 15.6,
+  "ram_used": 7.5,
+  "app_cpu": 0.4,
+  "app_ram_mb": 51.8,
+  "datetime": "2026-12-17T16:36:00",
+  "colors": ["#101827", "#14532d", "#4c1d95"]
+}
+```
+
+## Notes
+
+- The gauges show machine-wide CPU and RAM usage. The usage of the web app process itself is shown under **Web App usage**.
+- Port `8082` on the host maps to port `8000` in the container.
+- After changing application code, rebuild the image with `docker compose up -d --build`.
